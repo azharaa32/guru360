@@ -81,7 +81,7 @@ export function HariIni({ kal, waktu, rph, cuti, program, sedia }: Props) {
 
   return (
     <>
-      <KepalaKembali ke="#/" labelKembali="Kembali ke Utama" tajuk="Jadual Hari Ini" sub={tarikhPenuh(tarikh)} />
+      <KepalaKembali ke="#/kelas" labelKembali="Kembali ke Jadual" tajuk="Jadual Hari Ini" sub={tarikhPenuh(tarikh)} />
       <main className="isi">
         {kelas.length > 0 && (
           <div className="grid-statistik">

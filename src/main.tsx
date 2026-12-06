@@ -1,7 +1,7 @@
 import { StrictMode, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Ikon } from './components/Ikon';
-import { NavBawah } from './components/Rangka';
+import { ButangProfil, NavBawah } from './components/Rangka';
 import { useProfil, useSesi } from './lib/akaun';
 import { useDalamTalian, useLaluan } from './lib/hooks';
 import { useJadual } from './lib/jadual';
@@ -24,7 +24,7 @@ import { Pengurusan, TiadaSekolah } from './screens/Sekolah';
 import { DokumenGuru } from './screens/DokumenGuru';
 import { JawatanGuru } from './screens/JawatanGuru';
 import { MaklumanGuru, MaklumanUrus } from './screens/Makluman';
-import { KadPautan, PautanGuru, PautanUrus } from './screens/Pautan';
+import { PautanGuru, PautanUrus } from './screens/Pautan';
 import { Panduan } from './screens/Panduan';
 import { SemakRph } from './screens/SemakRph';
 import { Takwim } from './screens/Takwim';
@@ -39,7 +39,8 @@ import { MinitEdit, MinitSenarai } from './screens/Minit';
 import { OprEdit, OprSenarai } from './screens/Opr';
 import { SuratEdit, SuratSenarai } from './screens/Surat';
 import { Templat } from './screens/Templat';
-import { Utama } from './screens/Utama';
+import { KadUtama } from './screens/Utama';
+import { HubDokumen, HubJadual, Tugas } from './screens/Tab';
 import './theme.css';
 
 function App() {
@@ -219,27 +220,39 @@ function App() {
   return (
     <div className="apl">
       {jalur}
-      {laluan === 'utama' && (
-        <Utama
-          profil={profil}
-          sedia={sedia}
-          kal={kal}
-          waktu={jadual.waktu}
-          rph={rph.rph}
-          pautan={<KadPautan pautan={pautanPantas.pautan} />}
-          notis={<KadNotis {...propsNotis} />}
-          peringatan={{ minggu: [...new Set(peringatan.peringatan.map((x) => x.minggu))].sort(), tandaBaca: () => void peringatan.tandaBaca(), dalamTalian }}
-          makluman={{
-            jumlah: mak.makluman.length,
-            belumBaca: mak.makluman.filter((m) => !mak.status.some((x) => x.makluman_id === m.id && x.guru_id === uid)).length,
-            belumSiap: mak.makluman.filter((m) => m.jenis === 'tindakan' && !mak.status.some((x) => x.makluman_id === m.id && x.guru_id === uid && x.siap_pada)).length,
-            perhatian: mak.makluman.filter((m) => {
-              const st = mak.status.find((x) => x.makluman_id === m.id && x.guru_id === uid);
-              return !st || (m.jenis === 'tindakan' && !st.siap_pada);
-            }).length,
-          }}
+      {(laluan === 'utama' || laluan === 'takwim') && (
+        <Takwim
+          kanan={<ButangProfil />}
+          atas={
+            <KadUtama
+              profil={profil}
+              sedia={sedia}
+              notis={<KadNotis {...propsNotis} />}
+              peringatan={{ minggu: [...new Set(peringatan.peringatan.map((x) => x.minggu))].sort(), tandaBaca: () => void peringatan.tandaBaca(), dalamTalian }}
+              makluman={{
+                jumlah: mak.makluman.length,
+                belumBaca: mak.makluman.filter((m) => !mak.status.some((x) => x.makluman_id === m.id && x.guru_id === uid)).length,
+                belumSiap: mak.makluman.filter((m) => m.jenis === 'tindakan' && !mak.status.some((x) => x.makluman_id === m.id && x.guru_id === uid && x.siap_pada)).length,
+                perhatian: mak.makluman.filter((m) => {
+                  const st = mak.status.find((x) => x.makluman_id === m.id && x.guru_id === uid);
+                  return !st || (m.jenis === 'tindakan' && !st.siap_pada);
+                }).length,
+              }}
+            />
+          }
+          negeri={profil?.negeri ?? null}
+          cuti={semuaCuti}
+          program={prog.program}
+          programSedia={prog.sedia}
+          programTertunda={prog.tertunda}
+          programRalat={prog.ralat}
+          simpanProgram={prog.simpanProgram}
+          padamProgram={prog.padamProgram}
         />
       )}
+      {laluan === 'kelas' && <HubJadual kal={kal} waktu={jadual.waktu} rph={rph.rph} sedia={jadual.sedia} />}
+      {laluan === 'dokumen' && <HubDokumen dokumen={dok.dokumen} />}
+      {laluan === 'tugas' && <Tugas dokumen={dok.dokumen} sedia={dok.sedia} ditetapkan={jawatanSaya} />}
       {laluan === 'pautan' && keahlian.sekolah && <PautanGuru pautan={pautanPantas.pautan} sedia={pautanPantas.sedia} namaSekolah={keahlian.sekolah.nama} />}
       {laluan === 'makluman' && keahlian.sekolah && uid && (
         <MaklumanGuru
@@ -291,18 +304,6 @@ function App() {
           const asas = { ...dok, profil, templat: templat.templat, logo: templat.logo, ditetapkan: jawatanSaya };
           return param[0] === 'pilih' ? <JobskopPilih {...asas} /> : param[0] === 'e' ? <JobskopEdit key={param[1]} {...asas} id={param[1]} /> : <JobskopUtama {...asas} />;
         })()}
-      {laluan === 'takwim' && (
-        <Takwim
-          negeri={profil?.negeri ?? null}
-          cuti={semuaCuti}
-          program={prog.program}
-          programSedia={prog.sedia}
-          programTertunda={prog.tertunda}
-          programRalat={prog.ralat}
-          simpanProgram={prog.simpanProgram}
-          padamProgram={prog.padamProgram}
-        />
-      )}
       {laluan === 'cuti' && <Cuti negeri={profil?.negeri ?? null} {...cutiSendiri} bersama={bersama.cuti} />}
       {laluan === 'profil' && (
         <Profil
@@ -316,6 +317,7 @@ function App() {
           belumHantar={belumHantar}
           simpan={simpan}
           notis={<TetapanNotis {...propsNotis} />}
+          kembali
         />
       )}
       {laluan === 'panduan' && <Panduan />}

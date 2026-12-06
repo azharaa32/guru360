@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { KepalaKembali } from '../components/Rangka';
+import { ButangProfil, Kepala, KepalaKembali } from '../components/Rangka';
 import { KATEGORI, bersihUrl, namaLaman, type Kategori, type Pautan, type PautanBaharu } from '../lib/pautan';
 
 const Anak = () => (
@@ -27,68 +27,29 @@ function BarisPautan({ p, sekolahId }: { p: Pautan; sekolahId?: string | null })
   );
 }
 
-function TabKategori({ ada, aktif, pilih }: { ada: Kategori[]; aktif: Kategori; pilih: (k: Kategori) => void }) {
-  return (
-    <div className="tab-kategori" role="group" aria-label="Kategori pautan">
-      {KATEGORI.filter((k) => ada.includes(k.id)).map((k) => (
-        <button key={k.id} type="button" aria-pressed={aktif === k.id} onClick={() => pilih(k.id)}>
-          {k.nama}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-/** Kad di skrin Utama guru: pautan ikut kategori, lima pertama, dengan pautan ke halaman penuh. */
-export function KadPautan({ pautan }: { pautan: Pautan[] }) {
-  const ada = KATEGORI.map((k) => k.id).filter((k) => pautan.some((p) => p.kategori === k));
-  const [pilihan, setPilihan] = useState<Kategori | null>(null);
-  if (ada.length === 0) return null;
-  const aktif = pilihan && ada.includes(pilihan) ? pilihan : ada[0];
-  const senarai = pautan.filter((p) => p.kategori === aktif);
-  return (
-    <section className="kad" aria-labelledby="tajuk-pautan">
-      <div className="baris-tajuk">
-        <h2 id="tajuk-pautan">Pautan pantas</h2>
-        <a href="#/pautan" className="pautan-kecil">
-          Lihat semua
-        </a>
-      </div>
-      {ada.length > 1 && <TabKategori ada={ada} aktif={aktif} pilih={setPilihan} />}
-      <ul className="senarai-pautan">
-        {senarai.slice(0, 5).map((p) => (
-          <BarisPautan key={p.id} p={p} />
-        ))}
-      </ul>
-      {senarai.length > 5 && (
-        <a href="#/pautan" className="pautan-kecil">
-          {senarai.length - 5} lagi dalam {KATEGORI.find((k) => k.id === aktif)!.nama}
-        </a>
-      )}
-    </section>
-  );
-}
-
-/** Halaman penuh untuk guru: semua pautan ikut kategori. */
+/** Tab OSC untuk guru: pautan pantas di bawah empat tajuk, ditetapkan pentadbir sekolah dan ibu pejabat. */
 export function PautanGuru({ pautan, sedia, namaSekolah }: { pautan: Pautan[]; sedia: boolean; namaSekolah: string }) {
   return (
     <>
-      <KepalaKembali ke="#/" labelKembali="Kembali ke Utama" tajuk="Pautan pantas" sub={`Daripada ${namaSekolah || 'sekolah'} dan ibu pejabat`} />
+      <Kepala kecil="One Stop Centre" tajuk="OSC" sub={namaSekolah || undefined} kanan={<ButangProfil />} />
       <main className="isi">
-        {sedia && pautan.length === 0 && <p className="nota">Belum ada pautan. Admin sekolah anda boleh menambahnya.</p>}
+        {!sedia && pautan.length === 0 && <p className="nota">Memuat pautan…</p>}
         {KATEGORI.map((k) => {
           const s = pautan.filter((p) => p.kategori === k.id);
-          if (!s.length) return null;
           return (
             <section key={k.id} className="bahagian" aria-labelledby={`kat-${k.id}`}>
               <h2 id={`kat-${k.id}`} className="label-bahagian">
                 {k.nama.toUpperCase()}
               </h2>
-              <ul className="kad senarai-pautan">
-                {s.map((p) => (
-                  <BarisPautan key={p.id} p={p} sekolahId={p.sekolah_id} />
-                ))}
-              </ul>
+              {s.length ? (
+                <ul className="kad senarai-pautan">
+                  {s.map((p) => (
+                    <BarisPautan key={p.id} p={p} sekolahId={p.sekolah_id} />
+                  ))}
+                </ul>
+              ) : (
+                sedia && <p className="nota">Belum ada pautan. Pentadbir sekolah akan menambahnya.</p>
+              )}
             </section>
           );
         })}
@@ -159,7 +120,7 @@ export function PautanUrus({ mod, skop, namaSekolah, pautan, sedia, ralat, dalam
       <KepalaKembali
         ke="#/"
         labelKembali="Kembali ke Pengurusan"
-        tajuk={mod === 'semua' ? 'Pautan semua sekolah' : 'Pautan pantas'}
+        tajuk={mod === 'semua' ? 'Pautan OSC semua sekolah' : 'Pautan OSC'}
         sub={mod === 'semua' ? 'Dipaparkan kepada guru semua sekolah' : `Untuk guru ${namaSekolah ?? 'sekolah ini'}`}
       />
       <main className="isi">

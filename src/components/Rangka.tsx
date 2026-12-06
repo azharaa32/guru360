@@ -1,24 +1,50 @@
 import type { ReactNode } from 'react';
 import type { Laluan } from '../lib/hooks';
-import { Ikon } from './Ikon';
+import { Ikon, type NamaIkon } from './Ikon';
 
-const tab: { id: 'utama' | 'takwim' | 'profil'; label: string; href: string }[] = [
-  { id: 'utama', label: 'Utama', href: '#/' },
-  { id: 'takwim', label: 'Takwim', href: '#/takwim' },
-  { id: 'profil', label: 'Profil', href: '#/profil' },
+type IdTab = 'kelas' | 'tugas' | 'utama' | 'dokumen' | 'pautan' | 'profil';
+const tabGuru: { id: IdTab; label: string; href: string; ikon: NamaIkon }[] = [
+  { id: 'kelas', label: 'Jadual', href: '#/kelas', ikon: 'jadual' },
+  { id: 'tugas', label: 'Tugas', href: '#/tugas', ikon: 'jobskop' },
+  { id: 'utama', label: 'Utama', href: '#/', ikon: 'utama' },
+  { id: 'dokumen', label: 'Dokumen', href: '#/dokumen', ikon: 'dokumen' },
+  { id: 'pautan', label: 'OSC', href: '#/pautan', ikon: 'osc' },
+];
+const tabUrus: { id: IdTab; label: string; href: string; ikon: NamaIkon }[] = [
+  { id: 'utama', label: 'Pengurusan', href: '#/', ikon: 'utama' },
+  { id: 'profil', label: 'Profil', href: '#/profil', ikon: 'profil' },
 ];
 
+/** Tab mana yang menyala bagi setiap laluan. */
+function tabUntuk(l: Laluan): IdTab | null {
+  if (l === 'kelas' || l === 'jadual' || l === 'rph' || l === 'hariini') return 'kelas';
+  if (l === 'tugas' || l === 'jobskop') return 'tugas';
+  if (l === 'dokumen' || l === 'kertas' || l === 'surat' || l === 'minit' || l === 'opr') return 'dokumen';
+  if (l === 'pautan') return 'pautan';
+  if (l === 'profil' || l === 'panduan' || l === 'templat') return 'profil';
+  return 'utama';
+}
+
 export function NavBawah({ aktif: laluan, pengurusan = false }: { aktif: Laluan; pengurusan?: boolean }) {
-  const aktif = laluan === 'templat' || laluan === 'panduan' ? 'profil' : laluan === 'jadual' || laluan === 'rph' || laluan === 'hariini' || laluan === 'kertas' || laluan === 'surat' || laluan === 'minit' || laluan === 'opr' || laluan === 'jobskop' ? 'utama' : laluan === 'cuti' ? 'takwim' : laluan;
+  const aktif = pengurusan ? (laluan === 'profil' ? 'profil' : 'utama') : tabUntuk(laluan);
   return (
-    <nav className="nav-bawah" aria-label="Navigasi utama">
-      {(pengurusan ? tab.filter((t) => t.id !== 'takwim') : tab).map((t) => (
+    <nav className={`nav-bawah${pengurusan ? '' : ' nav-lima'}`} aria-label="Navigasi utama">
+      {(pengurusan ? tabUrus : tabGuru).map((t) => (
         <a key={t.id} href={t.href} className="nav-tab" aria-current={t.id === aktif ? 'page' : undefined}>
-          <Ikon nama={t.id} />
-          {pengurusan && t.id === 'utama' ? 'Pengurusan' : t.label}
+          <Ikon nama={t.ikon} />
+          {t.label}
         </a>
       ))}
     </nav>
+  );
+}
+
+/** Butang bulat berlogo profil di penjuru kanan kepala setiap tab guru. */
+export function ButangProfil() {
+  return (
+    <a href="#/profil" className="avatar" aria-label="Buka profil">
+      <Ikon nama="profil" saiz={24} />
+    </a>
   );
 }
 

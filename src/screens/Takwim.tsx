@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useMemo, useState } from 'react';
 import { TAHUN_ADA, kumpulan } from '../data/kalendar';
 import { butirProgram, programPada, tarikhBerprogram, type Program } from '../lib/program';
@@ -17,6 +18,10 @@ import {
 } from '../lib/kalendar';
 
 interface Props {
+  /** Kad di atas kalendar (tab Utama). */
+  atas?: ReactNode;
+  /** Butang di penjuru kanan kepala. */
+  kanan?: ReactNode;
   negeri: string | null;
   cuti: CutiSendiri[];
   program: Program[];
@@ -45,7 +50,7 @@ function teksStatus(s: StatusHari): string {
 
 const warnaJenis = (jenis: string) => (jenis === 'sekolah' ? 'biru' : jenis === 'sendiri' ? 'emas' : 'merah');
 
-export function Takwim({ negeri, cuti, program, programSedia, programTertunda, programRalat, simpanProgram, padamProgram }: Props) {
+export function Takwim({ atas, kanan, negeri, cuti, program, programSedia, programTertunda, programRalat, simpanProgram, padamProgram }: Props) {
   const kini = hariIni();
   const [bulan, setBulan] = useState(() => {
     const d = new Date();
@@ -98,8 +103,10 @@ export function Takwim({ negeri, cuti, program, programSedia, programTertunda, p
             <path d="M9 18l6-6-6-6" />
           </svg>
         </button>
+        {kanan}
       </header>
       <main className="isi">
+        {atas}
         {!negeri && (
           <a href="#/profil" className="kad kad-pautan kad-amaran">
             <span className="kad-pautan-teks">

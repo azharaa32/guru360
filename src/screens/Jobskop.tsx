@@ -88,7 +88,7 @@ export function JobskopUtama(p: Asas) {
 
   return (
     <>
-      <KepalaKembali ke="#/" labelKembali="Kembali ke Utama" tajuk="Jobskop" sub="Senarai tugas ikut MySG KPM" />
+      <KepalaKembali ke="#/tugas" labelKembali="Kembali ke Tugas" tajuk="Jobskop" sub="Senarai tugas ikut MySG KPM" />
       <main className="isi">
         {ditetapkan.length > 0 && (
           <section className="bahagian" aria-labelledby="tajuk-ditetapkan">

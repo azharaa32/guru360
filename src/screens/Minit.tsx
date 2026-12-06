@@ -72,7 +72,7 @@ export function MinitSenarai(p: Asas & { programId?: string }) {
 
   return (
     <>
-      <KepalaKembali ke="#/" labelKembali="Kembali ke Utama" tajuk="Minit Mesyuarat" sub="Minit penuh dan minit curai" />
+      <KepalaKembali ke="#/dokumen" labelKembali="Kembali ke Dokumen" tajuk="Minit Mesyuarat" sub="Minit penuh dan minit curai" />
       <main className="isi">
         <section className="kad borang kad-garis-hijau" aria-labelledby="tajuk-minit-baharu">
           <h2 id="tajuk-minit-baharu">Minit baharu</h2>

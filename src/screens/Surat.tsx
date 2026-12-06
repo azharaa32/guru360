@@ -69,7 +69,7 @@ export function SuratSenarai(p: Asas & { programId?: string }) {
 
   return (
     <>
-      <KepalaKembali ke="#/" labelKembali="Kembali ke Utama" tajuk="Memo & Surat" sub="Pilih templat, isi, jana PDF" />
+      <KepalaKembali ke="#/dokumen" labelKembali="Kembali ke Dokumen" tajuk="Memo & Surat" sub="Pilih templat, isi, jana PDF" />
       <main className="isi">
         <section className="bahagian" aria-labelledby="tajuk-surat-baharu">
           <h2 id="tajuk-surat-baharu" className="label-bahagian">

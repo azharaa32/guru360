@@ -78,7 +78,7 @@ export function KertasSenarai(p: Asas & { programId?: string }) {
 
   return (
     <>
-      <KepalaKembali ke="#/" labelKembali="Kembali ke Utama" tajuk="Kertas Kerja" sub="Cadangan program dengan anggaran belanja" />
+      <KepalaKembali ke="#/dokumen" labelKembali="Kembali ke Dokumen" tajuk="Kertas Kerja" sub="Cadangan program dengan anggaran belanja" />
       <main className="isi">
         <section className="kad borang kad-garis-biru" aria-labelledby="tajuk-kk-baharu">
           <h2 id="tajuk-kk-baharu">Kertas kerja baharu</h2>

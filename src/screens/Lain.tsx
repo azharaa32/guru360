@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { lupakanPeranti } from '../lib/notifikasi';
 import { useEffect, useState, type FormEvent } from 'react';
-import { Kepala } from '../components/Rangka';
+import { Kepala, KepalaKembali } from '../components/Rangka';
 import { NEGERI, PROFIL_KOSONG, type HasilSimpan, type Profil as DataProfil } from '../lib/akaun';
 import { APP_VERSION } from '../lib/config';
 import { sudahDipasang, usePelayan, type StatusPelayan } from '../lib/hooks';
@@ -30,6 +30,8 @@ interface PropsProfil {
   simpan: (p: DataProfil) => Promise<HasilSimpan>;
   /** Tetapan notifikasi telefon (guru sahaja). */
   notis?: ReactNode;
+  /** Guru membuka Profil dari butang di kepala; tunjuk butang kembali ke tab Utama. */
+  kembali?: boolean;
 }
 
 /** Guru meminta admin mengeluarkannya dari sekolah. Admin yang memutuskan; rekod guru kekal dengan sekolah. */
@@ -84,7 +86,7 @@ function MintaKeluar({ sudahMinta, dalamTalian, muatSemula }: { sudahMinta: bool
   );
 }
 
-export function Profil({ uid, keahlian, muatSemula, dalamTalian, emel, profil, sedia, belumHantar, simpan, notis }: PropsProfil) {
+export function Profil({ uid, keahlian, muatSemula, dalamTalian, emel, profil, sedia, belumHantar, simpan, notis, kembali }: PropsProfil) {
   const { status, semak } = usePelayan(dalamTalian);
   const [borang, setBorang] = useState<DataProfil>(profil ?? PROFIL_KOSONG);
   const [disentuh, setDisentuh] = useState(false);
@@ -147,7 +149,7 @@ export function Profil({ uid, keahlian, muatSemula, dalamTalian, emel, profil, s
 
   return (
     <>
-      <Kepala tajuk="Profil" sub={emel} />
+      {kembali ? <KepalaKembali ke="#/" labelKembali="Kembali ke Utama" tajuk="Profil" sub={emel} /> : <Kepala tajuk="Profil" sub={emel} />}
       <main className="isi">
         <form className="kad borang" onSubmit={hantar} aria-labelledby="tajuk-profil">
           <h2 id="tajuk-profil">Maklumat guru</h2>

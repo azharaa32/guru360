@@ -133,7 +133,7 @@ export function Cuti({ negeri, cuti, sedia, tertunda, simpanCuti, padamCuti, mod
   return (
     <>
       {mod === 'guru' ? (
-        <KepalaKembali ke="#/takwim" labelKembali="Kembali ke Takwim" tajuk="Cuti & Kalendar KPM" sub={`Sesi akademik ${tahun}`} />
+        <KepalaKembali ke="#/" labelKembali="Kembali ke Utama" tajuk="Cuti & Kalendar KPM" sub={`Sesi akademik ${tahun}`} />
       ) : (
         <KepalaKembali ke="#/" labelKembali="Kembali ke Pengurusan" tajuk={mod === 'sekolah' ? 'Cuti sekolah' : 'Cuti semua sekolah'} sub={mod === 'sekolah' ? 'Untuk semua guru sekolah ini' : 'Ditetapkan ibu pejabat untuk semua sekolah'} />
       )}

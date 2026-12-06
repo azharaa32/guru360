@@ -73,7 +73,7 @@ export function OprSenarai(p: Asas & { programId?: string }) {
 
   return (
     <>
-      <KepalaKembali ke="#/" labelKembali="Kembali ke Utama" tajuk="OPR" sub="Laporan satu halaman dengan gambar" />
+      <KepalaKembali ke="#/dokumen" labelKembali="Kembali ke Dokumen" tajuk="OPR" sub="Laporan satu halaman dengan gambar" />
       <main className="isi">
         <section className="kad borang kad-garis-merah" aria-labelledby="tajuk-opr-baharu">
           <h2 id="tajuk-opr-baharu">OPR baharu</h2>

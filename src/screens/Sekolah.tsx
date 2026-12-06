@@ -741,8 +741,8 @@ export function Pengurusan({ keahlian, nama, dalamTalian, muatSemula, makluman, 
         {keahlian.peranan === 'admin' && s?.status === 'aktif' && (
           <a href="#/pautan" className="kad kad-pautan">
             <span className="kad-pautan-teks">
-              <strong>Pautan pantas</strong>
-              <span>Pautan ke laman luar untuk guru sekolah ini</span>
+              <strong>Pautan OSC</strong>
+              <span>Pautan pantas di tab OSC guru sekolah ini</span>
             </span>
             <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M9 6l6 6-6 6" />
@@ -789,8 +789,8 @@ export function Pengurusan({ keahlian, nama, dalamTalian, muatSemula, makluman, 
         {keahlian.ibuPejabat && (
           <a href="#/pautan/semua" className="kad kad-pautan">
             <span className="kad-pautan-teks">
-              <strong>Pautan semua sekolah</strong>
-              <span>Pautan ke laman luar untuk guru semua sekolah</span>
+              <strong>Pautan OSC semua sekolah</strong>
+              <span>Pautan pantas di tab OSC guru semua sekolah</span>
             </span>
             <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M9 6l6 6-6 6" />

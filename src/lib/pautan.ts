@@ -5,10 +5,11 @@ import { supabase, terjemahRalat } from './supabase';
 
 export type Kategori = 'utama' | 'kurikulum' | 'kokurikulum' | 'hem';
 export const KATEGORI: { id: Kategori; nama: string }[] = [
-  { id: 'utama', nama: 'Utama' },
+  // Nilai 'utama' dikekalkan dalam pangkalan data; dipaparkan sebagai Pentadbiran.
+  { id: 'utama', nama: 'Pentadbiran' },
   { id: 'kurikulum', nama: 'Kurikulum' },
-  { id: 'kokurikulum', nama: 'Kokurikulum' },
   { id: 'hem', nama: 'HEM' },
+  { id: 'kokurikulum', nama: 'Kokurikulum' },
 ];
 
 /** sekolah_id kosong bermaksud diletak ibu pejabat untuk semua sekolah. */

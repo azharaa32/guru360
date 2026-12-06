@@ -151,7 +151,7 @@ export function Jadual({ negeri, waktu, sedia, tertunda, ralat, simpanWaktu, pad
 
   return (
     <>
-      <KepalaKembali ke="#/" labelKembali="Kembali ke Utama" tajuk="Jadual Waktu" sub="Isi sekali, dipakai sepanjang tahun" />
+      <KepalaKembali ke="#/kelas" labelKembali="Kembali ke Jadual" tajuk="Jadual Waktu" sub="Isi sekali, dipakai sepanjang tahun" />
       <main className="isi">
         <div className="baris-status">
           <span>
