@@ -2597,3 +2597,38 @@ a.acara-butang {
 .grid-hub .jubin-status {
   font-size: 12px;
 }
+
+/* Pemilih standard DSKP dalam RPH */
+.kumpulan-kod {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.deret-kod {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip-kod {
+  min-height: 40px;
+  min-width: 52px;
+  padding: 0 10px;
+  border: 1px solid var(--garis);
+  border-radius: 10px;
+  background: var(--kad);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.chip-kod[aria-pressed='true'] {
+  background: var(--hijau);
+  border-color: var(--hijau);
+  color: #fff;
+  font-weight: 600;
+}
+.borang-dalam {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

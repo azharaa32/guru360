@@ -1,3 +1,4 @@
+import { PilihStandard } from './PilihStandard';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { agihUcapan, sambung, suaraDisokong, useSuara, type MedanRph } from '../lib/suara';
 import { HasilPdf, usePdf } from '../components/Pdf';
@@ -483,6 +484,10 @@ export function RphEdit(p: Asas & { tarikh?: string; kunci?: string; fokus?: str
               )}
             </div>
           )}
+          <PilihStandard
+            subjekRph={asas.subjek}
+            onMasuk={(baris) => tukar('objektif', isi.objektif.trim() ? `${isi.objektif.trim()}\n${baris}` : baris)}
+          />
           {MEDAN.map((m) => (
             <div className="medan" key={m.id}>
               <label htmlFor={`rph-${m.id}`}>{m.label}</label>
